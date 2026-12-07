@@ -1,0 +1,451 @@
+/* NegoLog Web UI: small additions on top of Bootstrap 5.3 (light and dark color modes). */
+
+:root {
+    --nl-brand-1: #1f2a44;
+    --nl-brand-2: #2f4b7c;
+    --nl-brand-3: #3d6fb6;
+    --nl-page-bg: #f3f5f9;
+    --nl-card-shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .08);
+    --nl-hover-shadow: 0 6px 18px rgba(16, 24, 40, .12);
+}
+
+[data-bs-theme="dark"] {
+    --nl-page-bg: #13161c;
+    --nl-card-shadow: 0 1px 3px rgba(0, 0, 0, .5);
+    --nl-hover-shadow: 0 6px 18px rgba(0, 0, 0, .55);
+}
+
+body {
+    background-color: var(--nl-page-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+code, .font-monospace {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+.min-w-0 {
+    min-width: 0;
+}
+
+
+/* Layout */
+
+.app-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.app-main {
+    flex: 1 0 auto;
+}
+
+.app-navbar {
+    background: linear-gradient(90deg, var(--nl-brand-1), var(--nl-brand-2));
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
+}
+
+.app-footer {
+    padding: .75rem 0;
+    font-size: .8rem;
+    color: var(--bs-secondary-color);
+    border-top: 1px solid var(--bs-border-color);
+}
+
+.app-footer a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.app-footer a:hover {
+    color: var(--bs-primary);
+}
+
+.card {
+    box-shadow: var(--nl-card-shadow);
+    border-color: var(--bs-border-color-translucent);
+}
+
+.card-header {
+    background-color: var(--bs-tertiary-bg);
+}
+
+
+/* Page header, action bar and status messages */
+
+.page-header-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: .75rem;
+    font-size: 1.35rem;
+    color: var(--bs-primary);
+    background-color: var(--bs-primary-bg-subtle);
+}
+
+.action-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 1010;
+    margin-top: 1rem;
+    padding: .65rem .85rem;
+    border: 1px solid var(--bs-border-color-translucent);
+    border-radius: var(--bs-border-radius-lg);
+    background-color: rgba(var(--bs-body-bg-rgb), .9);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 -2px 10px rgba(16, 24, 40, .08);
+}
+
+.status-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem .75rem;
+    text-align: center;
+    color: var(--bs-secondary-color);
+}
+
+
+/* Help */
+
+.help-tip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 .2rem;
+    border: 0;
+    background: none;
+    font-size: .85em;
+    line-height: 1;
+    color: var(--bs-secondary-color);
+    cursor: help;
+    vertical-align: middle;
+}
+
+.help-tip:hover, .help-tip:focus-visible {
+    color: var(--bs-primary);
+}
+
+.help-popover {
+    max-width: 22rem;
+    font-size: .85rem;
+}
+
+.help-popover p:last-child {
+    margin-bottom: 0 !important;
+}
+
+
+/* Home page */
+
+.hero {
+    background: radial-gradient(circle at 15% 20%, rgba(255, 255, 255, .12), transparent 45%),
+    linear-gradient(135deg, var(--nl-brand-1), var(--nl-brand-2) 55%, var(--nl-brand-3));
+}
+
+.feature-card {
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--nl-hover-shadow);
+}
+
+.feature-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: .65rem;
+    font-size: 1.2rem;
+}
+
+.tip-card {
+    border-style: dashed;
+}
+
+
+/* Wizard steps */
+
+.wizard-steps ol {
+    display: flex;
+    gap: .5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+}
+
+.wizard-step {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    gap: .5rem;
+    min-width: max-content;
+    padding: .5rem .75rem;
+    border-radius: var(--bs-border-radius-lg);
+    background-color: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color-translucent);
+    color: var(--bs-secondary-color);
+    font-size: .9rem;
+}
+
+.wizard-step-marker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    font-weight: 600;
+    font-size: .8rem;
+    background-color: var(--bs-secondary-bg);
+}
+
+.wizard-step.current {
+    border-color: var(--bs-primary);
+    color: var(--bs-emphasis-color);
+    font-weight: 600;
+}
+
+.wizard-step.current .wizard-step-marker {
+    background-color: var(--bs-primary);
+    color: #fff;
+}
+
+.wizard-step.done .wizard-step-marker {
+    background-color: var(--bs-success);
+    color: #fff;
+}
+
+
+/* Transfer list */
+
+.transfer-body {
+    height: 52vh;
+    min-height: 16rem;
+    overflow-y: auto;
+    padding: .5rem;
+}
+
+.transfer-search {
+    max-width: 12rem;
+}
+
+.transfer-item {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: .35rem;
+    padding: .45rem .6rem;
+    border: 1px solid var(--bs-border-color-translucent);
+    border-radius: var(--bs-border-radius);
+    background-color: var(--bs-body-bg);
+    cursor: grab;
+    user-select: none;
+    transition: background-color .1s ease, border-color .1s ease;
+}
+
+.transfer-item:hover {
+    border-color: var(--bs-primary-border-subtle);
+    background-color: var(--bs-tertiary-bg);
+}
+
+.transfer-item.active {
+    border-color: var(--bs-primary);
+    background-color: var(--bs-primary-bg-subtle);
+}
+
+.transfer-item.dragging {
+    box-shadow: var(--nl-hover-shadow);
+}
+
+.transfer-index {
+    min-width: 1.6rem;
+    padding: .1rem .3rem;
+    border-radius: var(--bs-border-radius-sm);
+    text-align: center;
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--bs-primary-text-emphasis);
+    background-color: var(--bs-primary-bg-subtle);
+}
+
+
+/* Tables */
+
+.table-scroll {
+    max-height: 62vh;
+}
+
+.table-scroll thead th {
+    background-color: var(--bs-tertiary-bg);
+}
+
+.table-search {
+    max-width: 14rem;
+}
+
+.selectable-table tbody tr {
+    cursor: pointer;
+}
+
+.sortable {
+    cursor: pointer;
+    user-select: none;
+}
+
+.check-column {
+    width: 2.5rem;
+}
+
+.description-column {
+    min-width: 18rem;
+}
+
+.namespace-tree {
+    max-height: 62vh;
+    overflow-y: auto;
+}
+
+.namespace-item {
+    cursor: pointer;
+}
+
+.namespace-item.active .namespace-toggle,
+.namespace-item.active .badge {
+    color: inherit;
+}
+
+.progress-cell {
+    min-width: 8rem;
+}
+
+.progress-cell .progress {
+    height: .6rem;
+}
+
+.live-badge .bi {
+    animation: nl-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes nl-pulse {
+    50% {
+        opacity: .35;
+    }
+}
+
+
+/* Run tournament */
+
+.config-list {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.detail-label {
+    font-size: .75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: var(--bs-secondary-color);
+    margin-bottom: .25rem;
+}
+
+.detail-value {
+    font-weight: 500;
+}
+
+.component-badge {
+    font-size: .8rem;
+    color: var(--bs-body-color) !important;
+}
+
+
+/* Forms */
+
+.section-card .card-body > .form-field + .form-field {
+    margin-top: .85rem;
+}
+
+
+/* Domains */
+
+.profile-card .card-body {
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.issue-block {
+    padding: .5rem .6rem;
+    border-radius: var(--bs-border-radius);
+    background-color: var(--bs-tertiary-bg);
+}
+
+.issue-weight {
+    height: .35rem;
+}
+
+.value-row {
+    padding: .1rem 0;
+    font-size: .875rem;
+}
+
+.value-name {
+    width: 6.5rem;
+}
+
+.value-utility {
+    height: .4rem;
+}
+
+.editable-value {
+    padding: 0 .3rem;
+    border: 1px dashed transparent;
+    border-radius: var(--bs-border-radius-sm);
+    background: none;
+    color: var(--bs-link-color);
+}
+
+.editable-value .bi {
+    font-size: .7em;
+    opacity: 0;
+}
+
+.editable-value:hover, .editable-value:focus-visible {
+    border-color: var(--bs-primary);
+    background-color: var(--bs-primary-bg-subtle);
+}
+
+.editable-value:hover .bi, .editable-value:focus-visible .bi {
+    opacity: 1;
+}
+
+.bid-space {
+    padding: .25rem;
+    border-radius: var(--bs-border-radius);
+    background-color: #fff;
+    text-align: center;
+}
+
+.stat-tile {
+    height: 100%;
+    padding: .5rem .25rem;
+    border-radius: var(--bs-border-radius);
+    background-color: var(--bs-tertiary-bg);
+}
+
+.stat-value {
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.stat-label {
+    font-size: .75rem;
+    color: var(--bs-secondary-color);
+}
